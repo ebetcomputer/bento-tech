@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artikel</title>
+    <style>
+      /* CSS Dasar untuk Responsivitas dan Tata Letak */
+      :root {
+        --primary-color: #007bff;
+        --secondary-color: #6c757d;
+        --text-color: #343a40;
+        --bg-color: #f8f9fa;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+      }
+
+      /* Navigasi */
+      .navbar {
+        background-color: var(--primary-color);
+        padding: 15px 0;
+        color: white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        position: fixed;
+        width: 100%;
+        top: 0%;
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-logo a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.5em;
+        font-weight: bold;
+      }
+
+      .nav-links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+      }
+
+      .nav-links li {
+        margin-left: 20px;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        padding: 5px 10px;
+        transition: background-color 0.3s;
+      }
+
+      .nav-links a:hover {
+        background-color: #0056b3;
+        border-radius: 4px;
+      }
+
+      /* Tombol Hamburger (Mobile) */
+      .menu-toggle {
+        display: none; /* Sembunyikan di desktop */
+        font-size: 24px;
+        cursor: pointer;
+      }
+
+      /* Konten Utama */
+      .container {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 20px;
+        display: flex;
+        flex-wrap: wrap; /* Memungkinkan wrap untuk responsivitas */
+      }
+
+      .main-content {
+        flex: 3; /* Ambil 3 bagian dari 4 */
+        min-width: 300px; /* Lebar minimum */
+        padding-right: 20px;
+      }
+
+      .sidebar {
+        flex: 1; /* Ambil 1 bagian dari 4 */
+        min-width: 200px; /* Lebar minimum */
+        padding-left: 20px;
+        border-left: 1px solid #ccc;
+      }
+
+      /* Gaya Artikel */
+      .article {
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+
+      .article h1 {
+        color: var(--text-color);
+      }
+
+      .article p {
+        margin-bottom: 1em;
+        text-align: justify;
+      }
+
+      .article img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 15px 0;
+        border-radius: 4px;
+      }
+
+      /* Tautan dalam Konten */
+      .article a {
+        color: var(--primary-color);
+        text-decoration: none;
+        border-bottom: 1px dotted var(--primary-color);
+      }
+
+      .article a:hover {
+        border-bottom: 1px solid var(--primary-color);
+      }
+
+      /* Sidebar */
+      .sidebar h3 {
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: 5px;
+        margin-top: 0;
+      }
+
+      .sidebar ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .sidebar li {
+        margin-bottom: 10px;
+      }
+
+      .sidebar a {
+        color: var(--text-color);
+        text-decoration: none;
+      }
+
+      .sidebar a:hover {
+        color: var(--primary-color);
+      }
+
+      /* Footer */
+      .footer {
+        background-color: var(--secondary-color);
+        color: white;
+        text-align: center;
+        padding: 20px 0;
+        margin-top: 20px;
+      }
+
+      /* MEDIA QUERIES untuk Responsivitas */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+          flex-direction: column;
+          width: 100%;
+          background-color: var(--primary-color);
+          position: absolute;
+          top: 60px; /* Di bawah navbar */
+          left: 0;
+          padding: 10px 0;
+        }
+
+        .nav-links.active {
+          display: inline-block;
+        }
+
+        .nav-links li {
+          margin: 5px 20px;
+        }
+
+        .menu-toggle {
+          display: block; /* Tampilkan tombol hamburger */
+          margin-right: -50%;
+        }
+
+        .container {
+          flex-direction: column; /* Ubah tata letak menjadi kolom */
+        }
+
+        .main-content,
+        .sidebar {
+          flex: 100%; /* Ambil lebar penuh */
+          padding: 0 20px;
+          border-left: none;
+        }
+
+        .main-content {
+          padding-right: 0;
+        }
+
+        .sidebar {
+          margin-top: 20px;
+          padding-top: 20px;
+          border-top: 1px solid #ccc;
+        }
+
+        .navbar {
+          position: fixed;
+          top: 0%;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo"><a href="index.html">BENTO_ARTIKEL</a></div>
+        <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+        <nav>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="#teknologi">Teknologi</a></li>
+             <li><a href="#bisnis">Bisnis</a></li>
+              <li><a href="#kesehatan">Kesehatan</a></li>
+            <li><a href="#gaya-hidup">Gaya Hidup</a></li>
+            <li><a href="index.html#contact">Kontak Kami</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="main-content">
+        <article class="article" id="beranda">
+          <header>
+            <h1>
+              Artikel: Informasi Seputar Teknologi, Bisnis, Kesehatan & Gaya
+              Hidup.
+            </h1>
+            <p>Oleh: Penulis BENTO_TECH | Diterbitkan: 15 November 2025</p>
+          </header>
+
+          <p>
+            Dalam era digital saat ini, memiliki halaman web yang **responsif**
+            adalah keharusan. Responsif berarti desain web Anda akan
+            menyesuaikan tampilannya agar terlihat baik di semua perangkat, baik
+            itu desktop, tablet, maupun *smartphone*.
+          </p>
+
+          <figure>
+            <img src="tentang-kami/net.jpeg" alt="" />
+          </figure>
+
+          <h2 id="teknologi">TEKNOLOGI</h2>
+
+          <li><a href="artikel-tech/komp-art.html">Membuat Web dengan AI</li></a>
+          
+
+          <h2 id="bisnis">BISNIS</h2>
+
+          <li><a href="artikel-bisnis/daur-ulang.html">Daur Ulang Limbah</li></a>
+          
+          <h2 id="kesehatan">KESEHATAN</h2>
+
+          <li><a href="artikel-kesehatan/manfaat-jeruk.html">Manfaat Buah Jeruk.</li></a>
+          
+          <h2 id="gaya-hidup">GAYA HIDUP</h2>
+
+          <li><a href="artikel-gaya-hidup/tren-zamanow.html">Tren ABG Zaman Now</li></a>
+          
+        </article>
+      </section>
+
+      <aside class="sidebar" id="gaya-hidup">
+        <h3>Kategori Populer</h3>
+        <ul>
+          <li><a href="#teknologi">Teknologi</a></li>
+          <li><a href="#gaya-hidup">Gaya Hidup</a></li>
+          <li><a href="#">Kesehatan</a></li>
+          <li><a href="#">Bisnis</a></li>
+        </ul>
+
+        <h3>Tautan Cepat</h3>
+        <ul>
+          <li><a href="https://github.com" target="_blank">GitHub</a></li>
+          <li><a href="#beranda">Kembali ke Atas</a></li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer class="footer" id="kontak">
+      <p>&copy; 2025 BENTO_Artikel. Semua hak dilindungi.</p>
+    </footer>
+
+    <script>
+      document.getElementById("menu-toggle").onclick = function () {
+        var navLinks = document.getElementById("nav-links");
+        navLinks.classList.toggle("active");
+      };
+    </script>
+  </body>
+</html>
